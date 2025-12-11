@@ -1,6 +1,10 @@
-import { Controller, Get, Post, Body, Param, Put, Delete } from '@nestjs/common';
+import {
+  Controller, Get, Post, Body, Param, Put, Delete, UseGuards, Req
+} from '@nestjs/common';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('users')
 export class UsersController {
@@ -22,7 +26,7 @@ export class UsersController {
   }
 
   @Put(':id')
-  update(@Param('id') id: number, @Body() data: any) {
+  update(@Param('id') id: number, @Body() data: UpdateUserDto) {
     return this.usersService.update(id, data);
   }
 
@@ -30,5 +34,11 @@ export class UsersController {
   remove(@Param('id') id: number) {
     return this.usersService.remove(id);
   }
-}
 
+  // PROTECTED ROUTE (requires JWT)
+  @UseGuards(JwtAuthGuard)
+  @Get('profile/me')
+  getProfile(@Req() req: any) {
+    return req.user;
+  }
+}
