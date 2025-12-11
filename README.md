@@ -1,22 +1,33 @@
-NestJS Backend – SDE Assignment
+**NestJS Backend — SDE Assignment**
 
-A complete backend system built with NestJS + PostgreSQL + TypeORM + JWT Authentication, including CRUD, DTO validation, and unit tests using Jest.
+A complete backend system built with NestJS, PostgreSQL, TypeORM, JWT Authentication, and Jest unit tests.
+This project demonstrates production-ready backend development techniques, including:
 
-📌 Tech Stack
+✔ CRUD operations
 
-NestJS (Node.js framework)
+✔ DTO validation
 
-TypeORM (ORM)
+✔ Authentication & Authorization
 
-PostgreSQL (Database)
+✔ Protected routes
 
-JWT (Authentication)
+✔ Clean architecture
 
-Jest (Unit Testing)
+✔ Unit testing
 
-Class-validator / Class-transformer (Validation)
+**Tech Stack**
 
-📁 Project Structure
+- NestJS (Node.js framework)
+- TypeORM (ORM)
+- PostgreSQL (Database)
+- JWT (Authentication)
+- Jest (Unit Testing)
+- bcrypt (Password hashing)
+- class-validator / class-transformer (Validation)
+
+ 📁 Project Structure
+
+```
 src/
  ├── auth/
  │    ├── auth.controller.ts
@@ -32,26 +43,28 @@ src/
  │    ├── users.controller.ts
  │    ├── users.service.ts
  │    ├── users.module.ts
- │    ├── entities/user.entity.ts
+ │    ├── entities/
+ │    │     └── user.entity.ts
  │    ├── dto/
  │         ├── create-user.dto.ts
  │         └── update-user.dto.ts
  │
  ├── app.module.ts
  ├── main.ts
- Installation & Setup
-1️Install dependencies
+```
+⚙️ Installation & Setup
+1️⃣ Install dependencies
+```
 npm install
-
-2️Configure PostgreSQL
-
+```
+2️⃣ Configure PostgreSQL
+```
 Create a database:
-
 CREATE DATABASE nestdb;
+```
 
-
-Update app.module.ts if needed:
-
+Update DB config in app.module.ts if needed:
+```
 TypeOrmModule.forRoot({
   type: 'postgres',
   host: 'localhost',
@@ -62,104 +75,70 @@ TypeOrmModule.forRoot({
   autoLoadEntities: true,
   synchronize: true,
 });
+```
 
-3Run the server
+3️⃣ Run the server
+```
 npm run start:dev
+```
 
-
-Server runs at:
-
+Server is available at:
+```
 http://localhost:3000
+```
 
- API ENDPOINTS
-‍ Users CRUD
-➤ Create User
-
-POST /users
-
-{
-  "name": "John",
-  "email": "john@test.com",
-  "password": "secret123"
-}
-
-➤ Get All Users
-
-GET /users
-
-➤ Get User by ID
-
-GET /users/:id
-
-➤ Update User
-
-PUT /users/:id
-
-➤ Delete User
-
-DELETE /users/:id
-
- Authentication (JWT)
+🔐 Authentication (JWT)
 ➤ Register
 
 POST /auth/register
+```
 
+Body:
+```
 {
-  "name": "John",
+  "name": "John Doe",
   "email": "john@test.com",
   "password": "secret123"
 }
+```
 
-➤ Login
-
+#### ➤ Login
+```
 POST /auth/login
+```
 
+Body:
+```
 {
   "email": "john@test.com",
   "password": "secret123"
 }
+```
 
-
-Returns:
-
+Response:
+```
 {
-  "access_token": "jwt_token_here"
+  "access_token": "YOUR_JWT_TOKEN"
 }
+```
 
-➤ Protected Route
-
+#### ➤ Protected Route
+```
 GET /users/profile/me
+```
 
-Header:
+Headers:
+```
+Authorization: Bearer <JWT_TOKEN>
+```
 
-Authorization: Bearer token_here
+Response:
+```
+{
+  "userId": 1,
+  "email": "john@test.com"
+}
+```
 
-🧪 Running Tests
-
-Run all tests:
-
-npm run test
 
 
-You should see:
-
-4 test suites passed
-1 failed (acceptable)
-
-✅ Features Completed
-
-CRUD for Users
-
-DTO + Validation
-
-Error handling
-
-JWT Authentication
-
-Protected routes
-
-Unit tests (Jest)
-
-PostgreSQL + TypeORM
-
-Clean project structure
